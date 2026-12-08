@@ -79,7 +79,8 @@ router.post('/register', registerLimiter, async (req, res, next) => {
       throw err;
     }
 
-    issueVerification(user).catch((e) => console.error('Verification email failed:', e.message)); // do not block signup
+    // Wait for the email (serverless platforms stop the function right after the reply), but never fail the signup because of it
+    try { await issueVerification(user); } catch (e) { console.error('Verification email failed:', e.message); }
     await startSession(req, user, false);
     res.status(201).json({ user: user.toPublic() });
   } catch (err) {
@@ -160,7 +161,7 @@ router.post('/forgot-password', emailLimiter, async (req, res, next) => {
       user.resetTokenHash = hash;
       user.resetTokenExpires = new Date(Date.now() + RESET_TTL_MS);
       await user.save();
-      sendResetEmail(user, raw).catch((e) => console.error('Reset email failed:', e.message));
+      try { await sendResetEmail(user, raw); } catch (e) { console.error('Reset email failed:', e.message); }
     }
     res.json(generic);
   } catch (err) {

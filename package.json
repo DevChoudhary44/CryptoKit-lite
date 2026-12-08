@@ -3,10 +3,25 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "setup": "npm --prefix backend install",
+    "setup": "npm install",
     "start": "node backend/server.js",
     "dev": "node --watch backend/server.js",
     "test": "node backend/tests/smoke.js"
   },
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "connect-mongo": "^5.1.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0",
+    "mongoose": "^8.5.0",
+    "nodemailer": "^6.9.14"
+  },
+  "main": "backend/server.js"
 }

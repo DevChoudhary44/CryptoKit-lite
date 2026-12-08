@@ -1,0 +1,29 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "backend/views/**"
+    }
+  },
+  "routes": [
+    {
+      "src": "/backend/(.*)",
+      "status": 404
+    },
+    {
+      "src": "/(package\\.json|package-lock\\.json|vercel\\.json|README\\.md)",
+      "status": 404
+    },
+    {
+      "src": "/api/(.*)",
+      "dest": "/api/index.js"
+    },
+    {
+      "src": "/reset-password",
+      "dest": "/api/index.js"
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}
